@@ -1,5 +1,9 @@
 import { Router } from "express";
-import { addCar, getAllCars, getCarById } from "../controllers/car.controller";
+import {
+  addCar,
+  getAllCars,
+  getCarById,
+} from "../controllers/car.controller.js";
 
 const router = Router();
 
