@@ -8,5 +8,6 @@ router.get("/", (req, res) => {
 });
 
 router.use("/users", userRouter);
+router.use("/cars", carRouter);
 
 export default router;
