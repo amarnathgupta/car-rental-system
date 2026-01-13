@@ -106,3 +106,57 @@ export const getBookings = async (req, res) => {
     errorResponse(res, 500, error.message);
   }
 };
+
+export const getBookingById = async (req, res) => {
+  const userId = req.user.userId;
+  const { id } = req.params;
+  try {
+    const booking = await prisma.booking.findUnique({
+      where: {
+        id,
+        userId,
+      },
+      select: {
+        id: true,
+        startDate: true,
+        endDate: true,
+        status: true,
+        car: {
+          select: {
+            id: true,
+            name: true,
+            type: true,
+            pricePerDay: true,
+          },
+        },
+        createdAt: true,
+      },
+    });
+    if (!booking) {
+      return errorResponse(res, 404, "Booking not found");
+    }
+    const totalDays =
+      (booking.endDate.getTime() - booking.startDate.getTime()) /
+      (1000 * 60 * 60 * 24);
+    const totalPrice = totalDays * booking.car.pricePerDay;
+    return successResponse(res, 200, "Booking fetched successfully", {
+      booking: {
+        id: booking.id,
+        startDate: booking.startDate,
+        endDate: booking.endDate,
+        status: booking.status,
+        totalPrice,
+        car: {
+          id: booking.car.id,
+          name: booking.car.name,
+          type: booking.car.type,
+          pricePerDay: booking.car.pricePerDay,
+        },
+        createdAt: booking.createdAt,
+      },
+    });
+  } catch (error) {
+    console.log(error);
+    errorResponse(res, 500, error.message);
+  }
+};
