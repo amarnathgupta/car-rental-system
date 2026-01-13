@@ -67,3 +67,42 @@ export const addBooking = async (req, res) => {
     errorResponse(res, 500, error.message);
   }
 };
+
+export const getBookings = async (req, res) => {
+  const userId = req.user.userId;
+  try {
+    const bookings = await prisma.booking.findMany({
+      where: {
+        userId,
+      },
+      select: {
+        id: true,
+        startDate: true,
+
+        status: true,
+        car: {
+          select: {
+            id: true,
+            name: true,
+            type: true,
+            pricePerDay: true,
+          },
+        },
+        createdAt: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+    if (bookings.length === 0) {
+      return errorResponse(res, 404, "No bookings found");
+    }
+
+    return successResponse(res, 200, "Bookings fetched successfully", {
+      bookings,
+    });
+  } catch (error) {
+    console.log(error);
+    errorResponse(res, 500, error.message);
+  }
+};
