@@ -177,3 +177,10 @@ This project strictly follows the given assignment requirements while also
 incorporating additional validations and real-world design considerations.
 The goal is to make the system **production-ready**, **scalable**, and
 **easily extensible** for future enhancements.
+
+## 📎 Assignment Reference
+
+Assignment details and requirements can be found at the link below:
+
+🔗 **Assignment Link:**  
+https://brindle-goal-102.notion.site/Car-Rental-System-Backend-PostgreSQL-JWT-2a846b36b2e980009dbac0ebe0e9b9a7
