@@ -1,3 +1,4 @@
+import prisma from "../config/prisma.js";
 import { errorResponse, successResponse } from "../utils/response.util.js";
 
 export const addCar = async (req, res) => {
